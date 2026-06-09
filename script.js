@@ -55,22 +55,32 @@ function initJustEatLinks() {
 function initNavigation() {
   const toggle = document.getElementById("navToggle");
   const nav = document.getElementById("siteNav");
+  const backdrop = document.getElementById("navBackdrop");
   const links = nav.querySelectorAll("a");
 
-  toggle.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open");
+  function setNavOpen(isOpen) {
+    nav.classList.toggle("open", isOpen);
     toggle.classList.toggle("active", isOpen);
+    document.body.classList.toggle("nav-open", isOpen);
     toggle.setAttribute("aria-expanded", String(isOpen));
     toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+
+    if (backdrop) {
+      backdrop.hidden = !isOpen;
+      backdrop.setAttribute("aria-hidden", String(!isOpen));
+    }
+  }
+
+  toggle.addEventListener("click", () => {
+    setNavOpen(!nav.classList.contains("open"));
   });
 
+  if (backdrop) {
+    backdrop.addEventListener("click", () => setNavOpen(false));
+  }
+
   links.forEach((link) => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("open");
-      toggle.classList.remove("active");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open menu");
-    });
+    link.addEventListener("click", () => setNavOpen(false));
   });
 }
 
