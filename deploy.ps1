@@ -5,7 +5,7 @@ $ProjectName = "mediterranean-kitchen-wishaw"
 $SiteDir = $PSScriptRoot
 
 Write-Host "Deploying to Cloudflare Pages project: $ProjectName" -ForegroundColor Cyan
-npx wrangler pages deploy $SiteDir --project-name=$ProjectName --commit-dirty=true
+npx wrangler pages deploy $SiteDir --project-name=$ProjectName --branch=production --commit-dirty=true
 
 if ($LASTEXITCODE -eq 0) {
     Write-Host ""
