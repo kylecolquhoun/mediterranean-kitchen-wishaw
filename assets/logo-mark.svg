@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Mediterranean Kitchen">
+  <circle cx="200" cy="200" r="192" fill="none" stroke="#171F7E" stroke-width="4"/>
+  <circle cx="200" cy="200" r="155" fill="none" stroke="#171F7E" stroke-width="2"/>
+  <text x="200" y="232" text-anchor="middle" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="108" font-weight="700" fill="#171F7E" letter-spacing="-4">MK</text>
+</svg>
